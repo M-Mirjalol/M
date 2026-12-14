@@ -30,11 +30,11 @@ function App() {
     if (musicOn) { if (audioCtx) audioCtx.close(); setAudioCtx(null); setMusicOn(false); return; }
     const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
     const ctx = new AC();
-    [261.63,329.63,392,329.63,293.66,349.23].forEach((freq,i) => {
-      const osc=ctx.createOscillator(), gain=ctx.createGain(); osc.type='sine'; osc.frequency.value=freq;
-      gain.gain.setValueAtTime(.0001,ctx.currentTime+i*.72); gain.gain.exponentialRampToValueAtTime(.03,ctx.currentTime+i*.72+.08);
-      gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+i*.72+.62); osc.connect(gain); gain.connect(ctx.destination);
-      osc.start(ctx.currentTime+i*.72); osc.stop(ctx.currentTime+i*.72+.65);
+    [261.63, 329.63, 392, 329.63, 293.66, 349.23].forEach((freq, i) => {
+      const osc = ctx.createOscillator(), gain = ctx.createGain(); osc.type = 'sine'; osc.frequency.value = freq;
+      gain.gain.setValueAtTime(.0001, ctx.currentTime + i * .72); gain.gain.exponentialRampToValueAtTime(.03, ctx.currentTime + i * .72 + .08);
+      gain.gain.exponentialRampToValueAtTime(.0001, ctx.currentTime + i * .72 + .62); osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + i * .72); osc.stop(ctx.currentTime + i * .72 + .65);
     }); setAudioCtx(ctx); setMusicOn(true);
   };
   const [showPassword, setShowPassword] = useState(false);
@@ -99,7 +99,7 @@ function App() {
 
   return (
     <main>
-      <div className="ambient-petals" aria-hidden="true">{['✿','❀','✧','❁','♡','✿','❀'].map((petal,i)=><span key={i} className={`ambient-petal petal-${i+1}`}>{petal}</span>)}</div>
+      <div className="ambient-petals" aria-hidden="true">{['✿', '❀', '✧', '❁', '♡', '✿', '❀'].map((petal, i) => <span key={i} className={`ambient-petal petal-${i + 1}`}>{petal}</span>)}</div>
       {stage !== 'site' && (
         <section className={`gate ${stage === 'opening' ? 'gate-opening' : ''}`}>
           <div className="gate-glow" />
@@ -113,7 +113,7 @@ function App() {
               </div>
             </div>
             <p className="overline">A little something, just for you</p>
-            <h1>Welcome,<br/><em>Mahliyo.</em></h1>
+            <h1>Welcome,<br /><em>Mahliyo.</em></h1>
             <p className="gate-copy">Some things are better opened with a little curiosity.</p>
             {stage === 'opening' ? (
               <div className="opening-note">A little surprise is unfolding…</div>
@@ -121,7 +121,7 @@ function App() {
               <form className="pass-form" onSubmit={enter}>
                 <label htmlFor="secret">THE SECRET WORD</label>
                 <div className="input-wrap">
-                  <input id="secret" type={showPassword ? 'text' : 'password'} value={password} onChange={e => {setPassword(e.target.value); setError('');}}
+                  <input id="secret" type={showPassword ? 'text' : 'password'} value={password} onChange={e => { setPassword(e.target.value); setError(''); }}
                     placeholder="Sirli so‘zni kiriting" autoComplete="off" autoCapitalize="none" />
                   <button className="reveal-pass" type="button" onClick={() => setShowPassword(v => !v)} aria-label={showPassword ? 'Hide password' : 'Show password'}>{showPassword ? '◉' : '◎'}</button>
                   <button type="submit" aria-label="Open the letter">↗</button>
@@ -155,7 +155,7 @@ function App() {
               <span className="hero-number">A LITTLE DIGITAL GIFT <b>✦</b> 2026</span>
               <p className="eyebrow"><span /> A LITTLE WORLD, JUST FOR YOU <span /></p>
               <p className="hero-kicker">FOR MAHLIYO · WITH ALL MY HEART</p>
-              <h1>Mahliyo,<br/>you make this<br/><em>world brighter.</em></h1>
+              <h1>Mahliyo,<br />you make this<br /><em>world brighter.</em></h1>
               <p className="hero-sub">So I made this little corner of the internet, just to remind you how special you are.</p>
               <a className="discover" href="#story">DISCOVER THIS LITTLE WORLD <span>↓</span></a>
             </div>
@@ -171,7 +171,7 @@ function App() {
             <div className="section-index">01 / A NOTE</div>
             <div className="note-inner">
               <p className="eyebrow">A FEW WORDS FOR YOU</p>
-              <h2>Some people are<br/>a beautiful part<br/><em>of our story.</em></h2>
+              <h2>Some people are<br />a beautiful part<br /><em>of our story.</em></h2>
               <p className="note-body">Bu sahifa sen uchun tayyorlangan kichik bir sovg‘a. Har bir rasmi, har bir so‘zi va har bir mayda detali yaxshi niyat bilan tanlangan. Umid qilamanki, uni ko‘rganingda o‘zingni qadrli his qilasan.</p>
               <div className="signature">Samimiyat bilan, <span>♡</span></div>
             </div>
@@ -181,7 +181,7 @@ function App() {
           <section className="gallery-section" id="gallery">
             <div className="section-head">
               <div><p className="eyebrow">02 / THE GALLERY</p><h2>Little <em>moments.</em></h2></div>
-              <p className="gallery-intro">Nine little memories,<br/>kept just as they are.</p>
+              <p className="gallery-intro">Nine little memories,<br />kept just as they are.</p>
             </div>
             <div className="gallery-grid">
               {photos.map((src, i) => (
@@ -197,13 +197,13 @@ function App() {
           <section className="surprise-section" id="surprise">
             <p className="eyebrow">03 / A SMALL SURPRISE</p>
             <div className={`bloom-rose ${roseBloom ? 'bloomed' : ''}`}>✿</div>
-            <h2>A little<br/><em>love note.</em></h2><p>Take your time. There are a few more little surprises waiting for you.</p>
+            <h2>A little<br /><em>love note.</em></h2><p>Take your time. There are a few more little surprises waiting for you.</p>
             <button className="surprise-button" onClick={() => setRoseBloom(v => !v)}>{roseBloom ? 'LET THE ROSE REST' : 'BLOOM A ROSE'} <span>✿</span></button>
             <div className="question-card"><p className="eyebrow">A LITTLE QUESTION</p><h3>Would you like to discover one more page?</h3>
               <div className="answer-actions"><button onClick={() => { setAnswer('yes'); setExtraPageOpen(true); window.setTimeout(() => document.getElementById('one-more-page')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 120); }}>Yes, why not ✦</button><button onClick={() => { setAnswer('maybe'); setExtraPageOpen(false); }}>Maybe later</button></div>
               {answer === 'maybe' && <p className="answer-reply">No rush. This little page will be right here. ♡</p>}
             </div>
-            {extraPageOpen && <section className="extra-page" id="one-more-page" aria-live="polite"><p className="eyebrow">A LITTLE PAGE, JUST FOR YOU</p><div className="extra-page-flower">✿</div><h3>And here is<br/><em>one more little thing.</em></h3><p>Some people make ordinary days feel a little more special. This page is a small reminder that you are appreciated, exactly as you are.</p><div className="extra-page-signature">A little thought, kept just for you. ♡</div><button className="extra-page-close" onClick={() => setExtraPageOpen(false)}>CLOSE THIS PAGE</button></section>}
+            {extraPageOpen && <section className="extra-page" id="one-more-page" aria-live="polite"><p className="eyebrow">A LITTLE PAGE, JUST FOR YOU</p><div className="extra-page-flower">✿</div><h3>And here is<br /><em>one more little thing.</em></h3><p>Some people make ordinary days feel a little more special. This page is a small reminder that you are appreciated, exactly as you are.</p><div className="extra-page-signature">A little thought, kept just for you. ♡</div><button className="extra-page-close" onClick={() => setExtraPageOpen(false)}>CLOSE THIS PAGE</button></section>}
             <div className="music-card" id="training-song">
               <div className="music-card-art"><span>♫</span><i>♪</i><b>TS</b></div>
               <div className="music-card-copy">
@@ -213,12 +213,14 @@ function App() {
               </div>
               <div className="spotify-frame">
                 <iframe
-                  title="Training Season by Dua Lipa on Spotify"
-                  src="https://open.spotify.com/embed/track/6G2Hl9C0eioPwEO9iitkuP?utm_source=generator&theme=0"
-                  width="100%" height="152" frameBorder="0"
-                  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                  loading="lazy"
-                />
+                  width="100%"
+                  height="166"
+                  src="https://www.youtube.com/embed/EWnx-5Unfkc"
+                  title="Shohruhbek Ergashev - Go'zal yorim"
+                  frameBorder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                ></iframe>
               </div>
               <p className="music-note">Press play to listen. Spotify may ask you to sign in.</p>
             </div>
@@ -228,7 +230,7 @@ function App() {
               <div className="letter-envelope"><div className="letter-envelope-back"></div><div className="letter-envelope-paper"><div className="letter-rule">A NOTE FOR MAHLIYO</div><p>I don't know what the future holds, but I'm glad I met you.</p><span>With care, ♡</span></div><div className="letter-envelope-flap"></div><div className="letter-envelope-front"></div><div className="letter-seal">M</div></div>
             </div>}
           </section>
-          <section className="final-section"><p className="eyebrow">MADE WITH CARE</p><h2>Some moments<br/>are simple, but<br/><em>unforgettable.</em></h2><p>Thank you for taking a little time to explore this page.</p><a href="#top" className="discover">BACK TO THE BEGINNING <span>↑</span></a></section>
+          <section className="final-section"><p className="eyebrow">MADE WITH CARE</p><h2>Some moments<br />are simple, but<br /><em>unforgettable.</em></h2><p>Thank you for taking a little time to explore this page.</p><a href="#top" className="discover">BACK TO THE BEGINNING <span>↑</span></a></section>
 
           <footer><a className="brand" href="#top">M<span>.</span></a><p>MADE WITH CARE, FOR MAHLIYO <span aria-hidden="true">♡</span></p><a href="#top" className="back-top">BACK TO TOP ↑</a></footer>
         </>
